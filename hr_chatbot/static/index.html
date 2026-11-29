@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emma — HR Assistant</title>
+<style>
+  :root {
+    --bg: #fff5f7;
+    --panel: #ffffff;
+    --text: #2d1829;
+    --muted: #826a7e;
+    --border: #fce7f3;
+    
+    /* Pretty theme colors: Soft Rose, Peony Blossom, Blush Orchid */
+    --accent: #f43f5e;
+    --accent-hover: #e11d48;
+    --accent-light: #fff1f2;
+    --accent-gradient: linear-gradient(135deg, #f43f5e 0%, #fb7185 50%, #f472b6 100%);
+    --avatar-gradient: linear-gradient(135deg, #fb7185 0%, #f43f5e 50%, #ec4899 100%);
+    
+    --bot-bubble: #ffffff;
+    --bot-bubble-border: #fce7f3;
+    --user-bubble: linear-gradient(135deg, #e11d48 0%, #f43f5e 60%, #fb7185 100%);
+    --user-text: #ffffff;
+    
+    --chip-bg: #fff1f2;
+    --chip-border: #fecdd3;
+    --chip-text: #9f1239;
+    --chip-hover-bg: linear-gradient(135deg, #ffe4e6 0%, #fce7f3 100%);
+    --chip-hover-border: #fda4af;
+    
+    --card-header: #fff1f2;
+    --card-header-text: #9f1239;
+    --good: #10b981;
+    --bad: #f43f5e;
+    --shadow: 0 16px 40px -8px rgba(244, 63, 94, 0.1), 0 4px 14px rgba(157, 23, 77, 0.04);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #140915;
+      --panel: #1e1122;
+      --text: #fdf2f8;
+      --muted: #a88fa8;
+      --border: #351b3a;
+      
+      --accent: #fb7185;
+      --accent-hover: #f43f5e;
+      --accent-light: #2e1434;
+      --accent-gradient: linear-gradient(135deg, #f43f5e 0%, #fb7185 100%);
+      --avatar-gradient: linear-gradient(135deg, #f43f5e 0%, #f472b6 100%);
+      
+      --bot-bubble: #251429;
+      --bot-bubble-border: #3d2142;
+      --user-bubble: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
+      --user-text: #ffffff;
+      
+      --chip-bg: #2e1434;
+      --chip-border: #4a2254;
+      --chip-text: #fbcfe8;
+      --chip-hover-bg: #3f1b47;
+      --chip-hover-border: #fb7185;
+      
+      --card-header: #2e1434;
+      --card-header-text: #fbcfe8;
+      --shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.5);
+    }
+    body {
+      background: radial-gradient(circle at 10% 20%, #200d23 0%, #150917 50%, #0d050f 100%) !important;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body {
+    background: radial-gradient(circle at 10% 20%, #ffe4e6 0%, #fae8ff 45%, #fff1f2 85%);
+    background-attachment: fixed;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-container {
+    display: flex;
+    height: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .chat-card {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+
+  .bot-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--avatar-gradient);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+  }
+
+  .avatar::after {
+    content: "";
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+    border: 2px solid var(--panel);
+  }
+
+  .bot-info h1 {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    letter-spacing: -0.2px;
+  }
+
+  .bot-info p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .persona-select {
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.15s ease;
+  }
+
+  .persona-select:focus {
+    border-color: var(--accent);
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn:hover {
+    color: var(--accent);
+    border-color: var(--chip-border);
+    background: var(--accent-light);
+  }
+
+  .btn[aria-pressed="true"] {
+    background: var(--chip-bg);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  #log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-behavior: smooth;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    max-width: 80%;
+    animation: fadeIn 0.18s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .row.user {
+    align-self: flex-end;
+    align-items: flex-end;
+  }
+
+  .row.bot {
+    align-self: flex-start;
+    align-items: flex-start;
+  }
+
+  .bubble {
+    padding: 11px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .user .bubble {
+    background: var(--user-bubble);
+    color: var(--user-text);
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 3px 10px rgba(99, 102, 241, 0.2);
+  }
+
+  .bot .bubble {
+    background: var(--bot-bubble);
+    color: var(--text);
+    border: 1px solid var(--bot-bubble-border);
+    border-bottom-left-radius: 4px;
+  }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    min-width: 280px;
+    max-width: 100%;
+    background: var(--panel);
+    margin-top: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  }
+
+  .card h3 {
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    background: var(--card-header);
+    color: var(--card-header-text);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card .sub, .card .foot {
+    padding: 9px 16px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .card .foot {
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .card table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+  }
+
+  .card td {
+    padding: 7px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .card td:first-child {
+    color: var(--muted);
+    white-space: nowrap;
+    width: 1%;
+    font-weight: 500;
+  }
+
+  .list {
+    background: var(--bot-bubble);
+    padding: 11px 16px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    border: 1px solid var(--bot-bubble-border);
+    border-bottom-left-radius: 4px;
+  }
+
+  .list strong {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .list ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .list li {
+    margin: 4px 0;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 22px 14px;
+  }
+
+  .chip {
+    border: 1px solid var(--chip-border);
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .chip:hover {
+    background: var(--chip-hover-bg);
+    border-color: var(--chip-hover-border);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(244, 63, 94, 0.12);
+  }
+
+  .date-chooser {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 22px;
+    background: var(--accent-light);
+    border-top: 1px solid var(--border);
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .date-chooser.visible,
+  .date-chooser:not([hidden]) {
+    display: flex;
+  }
+
+  .date-chooser[hidden] {
+    display: none !important;
+  }
+
+  .date-chooser-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .date-picker-input {
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--chip-border);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .date-picker-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.15);
+  }
+
+  .btn-date {
+    background: var(--accent-gradient);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 2px 8px rgba(244, 63, 94, 0.25);
+  }
+
+  .btn-date:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(244, 63, 94, 0.35);
+  }
+
+  form {
+    display: flex;
+    gap: 10px;
+    padding: 14px 22px;
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+  }
+
+  #input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: all 0.15s ease;
+  }
+
+  #input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.15);
+  }
+
+  #send {
+    background: var(--user-bubble);
+    color: #ffffff;
+    border: 0;
+    border-radius: 12px;
+    padding: 0 20px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+    box-shadow: 0 2px 8px rgba(244, 63, 94, 0.25);
+  }
+
+  #send:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+  }
+
+  #send:disabled {
+    opacity: 0.5;
+    cursor: default;
+    transform: none;
+  }
+
+  .typing {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 0 22px 4px;
+    min-height: 18px;
+    font-style: italic;
+  }
+
+  /* NLP Inspector Drawer */
+  aside {
+    flex: 0 0 330px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 18px;
+    overflow-y: auto;
+    font-size: 12.5px;
+  }
+
+  aside[hidden] {
+    display: none;
+  }
+
+  aside h2 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text);
+    letter-spacing: -0.2px;
+  }
+
+  aside h4 {
+    margin: 14px 0 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+
+  .tag {
+    display: inline-block;
+    margin: 2px 3px 2px 0;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    font-weight: 600;
+    font-size: 11px;
+    border: 1px solid var(--chip-border);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+  }
+
+  .bar span:first-child {
+    width: 115px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11.5px;
+  }
+
+  .bar .track {
+    flex: 1;
+    height: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .bar .fill {
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .pos { color: var(--good); font-weight: 600; }
+  .neg { color: var(--bad); font-weight: 600; }
+
+  @media (max-width: 820px) {
+    .app-container { padding: 0; gap: 0; }
+    .chat-card { border-radius: 0; border: 0; }
+    aside { display: none !important; }
+    .row { max-width: 90%; }
+  }
+</style>
+</head>
+<body>
+<div class="app-container">
+  <main class="chat-card">
+    <header>
+      <div class="bot-identity">
+        <div class="avatar">E</div>
+        <div class="bot-info">
+          <h1>Emma</h1>
+          <p>HR Assistant</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <select class="persona-select" id="personaSelect" title="Test as employee persona">
+          <option value="E1001" selected>E1001 · Priya (Senior Engineer)</option>
+          <option value="E1002">E1002 · James (New Joiner / Marketing)</option>
+          <option value="E1003">E1003 · Maria (Engineering Manager)</option>
+          <option value="E1004">E1004 · Tom (Head of Marketing)</option>
+          <option value="E1005">E1005 · Aisha (HR Business Partner)</option>
+          <option value="E1006">E1006 · Rahul (Frontend Engineer)</option>
+          <option value="E1007">E1007 · Ananya (Product Manager)</option>
+          <option value="E1008">E1008 · Vikram (Finance Analyst)</option>
+          <option value="E1009">E1009 · Sneha (Customer Success)</option>
+          <option value="E1010">E1010 · Arjun (DevOps Engineer)</option>
+          <option value="E1011">E1011 · Pooja (Content Specialist)</option>
+          <option value="E1012">E1012 · Rohan (UI/UX Designer)</option>
+          <option value="E1013">E1013 · Kavita (Talent Acquisition)</option>
+          <option value="E1014">E1014 · Daniel (Backend Engineer)</option>
+          <option value="E1015">E1015 · Neha (Senior Accountant)</option>
+          <option value="">Guest (Sign in manually)</option>
+        </select>
+        <button class="btn" id="nlpToggle" aria-pressed="false" title="Inspect NLP analysis">Inspector</button>
+        <button class="btn" id="resetBtn" title="Start a new chat">Reset</button>
+      </div>
+    </header>
+
+    <div id="log" aria-live="polite"></div>
+    <div class="typing" id="typing"></div>
+    <div class="chips" id="chips"></div>
+
+    <div class="date-chooser" id="dateChooser" hidden style="display: none;">
+      <span class="date-chooser-label" id="dateChooserLabel">📅 Choose a start date:</span>
+      <input type="date" id="datePickerInput" class="date-picker-input">
+      <button type="button" class="btn-date" id="dateApplyBtn">Set Date</button>
+    </div>
+
+    <form id="form" autocomplete="off">
+      <input id="input" placeholder="Ask Emma about leave, payslips, benefits, policies…" maxlength="500" aria-label="Message">
+      <button id="send" type="submit">Send</button>
+    </form>
+  </main>
+
+  <aside id="inspector" hidden>
+    <h2>NLP & Dialogue Inspector</h2>
+    <div id="analysis"><p style="color:var(--muted)">Send a message to view live tokenization, POS tags, entities, sentiment, intent ranking, and dialogue state.</p></div>
+  </aside>
+</div>
+
+<script>
+const log = document.getElementById("log"), chips = document.getElementById("chips");
+const input = document.getElementById("input"), send = document.getElementById("send");
+const typing = document.getElementById("typing"), inspector = document.getElementById("inspector");
+const nlpToggle = document.getElementById("nlpToggle"), personaSelect = document.getElementById("personaSelect");
+const dateChooser = document.getElementById("dateChooser"), dateChooserLabel = document.getElementById("dateChooserLabel");
+const datePickerInput = document.getElementById("datePickerInput"), dateApplyBtn = document.getElementById("dateApplyBtn");
+
+let session = crypto.randomUUID();
+
+function store(key, value) {
+  try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch { return null; }
+}
+
+function getTodayISO() {
+  const now = new Date();
+  return now.toISOString().split("T")[0];
+}
+
+datePickerInput.min = getTodayISO();
+
+function setDateChooserVisible(visible, labelText) {
+  if (visible) {
+    dateChooser.hidden = false;
+    dateChooser.classList.add("visible");
+    dateChooser.style.display = "flex";
+    if (labelText) dateChooserLabel.textContent = labelText;
+  } else {
+    dateChooser.hidden = true;
+    dateChooser.classList.remove("visible");
+    dateChooser.style.display = "none";
+    datePickerInput.value = "";
+  }
+}
+
+setDateChooserVisible(false);
+
+function applyChosenDate() {
+  const val = datePickerInput.value;
+  if (!val) return;
+  sendMessage(val);
+  datePickerInput.value = "";
+}
+
+dateApplyBtn.onclick = applyChosenDate;
+datePickerInput.onchange = applyChosenDate;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function addRow(who, html) {
+  const row = document.createElement("div");
+  row.className = `row ${who}`;
+  row.innerHTML = html;
+  log.appendChild(row);
+  log.scrollTop = log.scrollHeight;
+}
+
+function renderMessage(m) {
+  if (m.type === "card") {
+    const rows = m.fields.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("");
+    return `<div class="card"><h3>${esc(m.title)}</h3>${m.subtitle ? `<div class="sub">${esc(m.subtitle)}</div>` : ""}` +
+           `${rows ? `<table>${rows}</table>` : ""}${m.footer ? `<div class="foot">${esc(m.footer)}</div>` : ""}</div>`;
+  }
+  if (m.type === "list") {
+    return `<div class="list">${m.title ? `<strong>${esc(m.title)}</strong>` : ""}<ul>${m.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`;
+  }
+  return `<div class="bubble">${esc(m.text)}</div>`;
+}
+
+function setChips(list) {
+  chips.innerHTML = "";
+  for (const q of list || []) {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.type = "button";
+    b.textContent = q;
+    b.onclick = () => sendMessage(q);
+    chips.appendChild(b);
+  }
+}
+
+function renderAnalysis(a) {
+  if (!a || !a.tokens) return;
+  const s = a.sentiment, cls = s.label === "positive" ? "pos" : s.label === "negative" ? "neg" : "";
+  const ents = a.entities.length
+    ? a.entities.map(e => `<span class="tag">${esc(e.label)}</span> ${esc(e.text)} → <b>${esc(e.value)}</b>`).join("<br>")
+    : "<span style='color:var(--muted)'>none</span>";
+  const bars = (a.ranking || []).map(([intent, score]) =>
+    `<div class="bar"><span>${esc(intent)}</span><div class="track"><div class="fill" style="width:${Math.round(score * 100)}%"></div></div><span>${score.toFixed(2)}</span></div>`).join("");
+  document.getElementById("analysis").innerHTML = `
+    <h4>Tokens</h4><div class="mono">${a.tokens.map(esc).join(" · ")}</div>
+    <h4>POS tags</h4><div class="mono">${a.pos.map(esc).join(" ")}</div>
+    <h4>Entities</h4><div>${ents}</div>
+    <h4>Sentiment</h4><div class="${cls}">${esc(s.label)} (${s.score >= 0 ? "+" : ""}${s.score.toFixed(2)})</div>
+    <h4>Intent</h4><div><b>${esc(a.intent)}</b>${a.from_context ? " (from context)" : ""}</div>${bars}
+    <h4>Dialogue state</h4><div class="mono">user: ${esc(a.employee || "not signed in")}<br>flows: ${esc(a.flows.join(" › ") || "none")}<br>contexts: ${esc(Object.entries(a.contexts).map(([k, v]) => `${k}(${v})`).join(", ") || "none")}</div>`;
+}
+
+async function post(path, body) {
+  const res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function sendMessage(text) {
+  text = text.trim();
+  if (!text || send.disabled) return;
+  addRow("user", `<div class="bubble">${esc(text)}</div>`);
+  input.value = "";
+  setChips([]);
+  send.disabled = true;
+  typing.textContent = "Emma is typing…";
+  try {
+    const data = await post("/api/chat", { session, message: text });
+    addRow("bot", data.messages.map(renderMessage).join(""));
+    setChips(data.quick_replies);
+    renderAnalysis(data.analysis);
+    if (data.analysis && data.analysis.flow === "leave request" && (data.analysis.awaiting === "start_date" || data.analysis.awaiting === "end_date")) {
+      if (data.analysis.awaiting === "start_date") {
+        datePickerInput.min = getTodayISO();
+        datePickerInput.value = "";
+        dateApplyBtn.textContent = "Set Start Date";
+        setDateChooserVisible(true, "📅 Choose start date:");
+      } else {
+        const startVal = (data.analysis.flow_values && data.analysis.flow_values.start_date) || getTodayISO();
+        datePickerInput.min = startVal;
+        datePickerInput.value = startVal;
+        dateApplyBtn.textContent = "Set End Date";
+        setDateChooserVisible(true, "📅 Choose end date:");
+      }
+    } else {
+      setDateChooserVisible(false);
+    }
+  } catch (err) {
+    addRow("bot", `<div class="bubble">Sorry, I couldn't reach the server. Is web.py running?</div>`);
+    setDateChooserVisible(false);
+  } finally {
+    send.disabled = false;
+    typing.textContent = "";
+    input.focus();
+  }
+}
+
+async function setPersona(empId) {
+  setDateChooserVisible(false);
+  await post("/api/switch-user", { session, employee_id: empId }).catch(() => {});
+  if (empId) {
+    sendMessage(`my employee id is ${empId}`);
+  } else {
+    sendMessage("log out");
+  }
+}
+
+personaSelect.onchange = () => {
+  setPersona(personaSelect.value);
+};
+
+function greet() {
+  setDateChooserVisible(false);
+  log.innerHTML = "";
+  addRow("bot", `<div class="bubble">Hi! I'm Emma, your HR assistant. I can help with leave, payroll, benefits, onboarding, and company policies.</div>`);
+  setChips(["Leave balance", "Apply for leave", "Show my payslip", "Benefits", "Company policies"]);
+  if (personaSelect.value) {
+    post("/api/switch-user", { session, employee_id: personaSelect.value }).catch(() => {});
+  }
+}
+
+document.getElementById("form").addEventListener("submit", e => { e.preventDefault(); sendMessage(input.value); });
+
+document.getElementById("resetBtn").onclick = async () => {
+  await post("/api/reset", { session }).catch(() => {});
+  session = crypto.randomUUID();
+  document.getElementById("analysis").innerHTML = "<p style='color:var(--muted)'>Send a message to view live tokenization, POS tags, entities, sentiment, intent ranking, and dialogue state.</p>";
+  setDateChooserVisible(false);
+  greet();
+  input.focus();
+};
+
+nlpToggle.onclick = () => {
+  const on = inspector.hidden;
+  inspector.hidden = !on;
+  nlpToggle.setAttribute("aria-pressed", String(on));
+  store("emma-inspector", on ? "1" : "0");
+};
+
+fetch("/api/employees")
+  .then(r => r.json())
+  .then(list => {
+    if (Array.isArray(list) && list.length) {
+      const cur = personaSelect.value || "E1001";
+      personaSelect.innerHTML = list.map(e => 
+        `<option value="${esc(e.id)}"${e.id === cur ? " selected" : ""}>${esc(e.id)} · ${esc(e.name)} (${esc(e.title)})</option>`
+      ).join("") + `<option value="">Guest (Sign in manually)</option>`;
+    }
+  }).catch(() => {});
+
+if (store("emma-inspector") === "1" || store("ava-inspector") === "1") nlpToggle.click();
+greet();
+input.focus();
+</script>
+</body>
+</html>

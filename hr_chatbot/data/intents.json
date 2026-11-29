@@ -1,0 +1,532 @@
+{
+  "greet": {
+    "phrases": [
+      "hi",
+      "hello",
+      "hey",
+      "hey there",
+      "hello there",
+      "good morning",
+      "good afternoon",
+      "good evening",
+      "hiya",
+      "howdy",
+      "greetings",
+      "yo",
+      "hi Emma",
+      "hello Emma",
+      "hey Emma",
+      "hi Ava",
+      "hello Ava"
+    ],
+    "responses": [
+      "Hi there!",
+      "Hello!",
+      "Hey, good to see you!"
+    ]
+  },
+  "goodbye": {
+    "phrases": [
+      "bye",
+      "goodbye",
+      "see you",
+      "see you later",
+      "that's all",
+      "that is all for now",
+      "i'm done",
+      "talk to you later",
+      "have a good day",
+      "bye bye",
+      "cya",
+      "catch you later",
+      "ok bye",
+      "see ya",
+      "later",
+      "bye for now"
+    ],
+    "responses": [
+      "Goodbye! Have a great day.",
+      "Bye for now. I'm here whenever you need HR help.",
+      "See you later!"
+    ]
+  },
+  "thanks": {
+    "phrases": [
+      "thanks",
+      "thank you",
+      "thanks a lot",
+      "thank you so much",
+      "cheers",
+      "much appreciated",
+      "great thanks",
+      "thanks for your help",
+      "that was helpful",
+      "ty",
+      "awesome thank you",
+      "perfect thanks"
+    ],
+    "responses": [
+      "You're welcome!",
+      "Happy to help!",
+      "Any time!"
+    ]
+  },
+  "how_are_you": {
+    "phrases": [
+      "how are you",
+      "how are you doing",
+      "how's it going",
+      "how is your day",
+      "how are things",
+      "what's up",
+      "are you ok",
+      "hope you are well"
+    ],
+    "responses": [
+      "I'm doing great, thanks for asking! How can I help you today?",
+      "All systems running smoothly! What can I do for you?"
+    ]
+  },
+  "bot_identity": {
+    "phrases": [
+      "who are you",
+      "what are you",
+      "are you a bot",
+      "are you a robot",
+      "are you human",
+      "are you a real person",
+      "what's your name",
+      "what is your name",
+      "who is emma",
+      "who is ava",
+      "who made you",
+      "are you real"
+    ],
+    "responses": [
+      "I'm Emma, Acme's virtual HR assistant. I'm a bot, but I can hand you over to a human in HR whenever you like."
+    ]
+  },
+  "joke": {
+    "phrases": [
+      "tell me a joke",
+      "tell me something funny",
+      "make me laugh",
+      "do you know any jokes",
+      "joke please",
+      "i'm bored",
+      "cheer me up"
+    ],
+    "responses": [
+      "Why did the employee get fired from the calendar factory? They took a day off.",
+      "I asked HR for a raise. They told me to raise my expectations.",
+      "What's an HR manager's favourite exercise? Running background checks."
+    ]
+  },
+  "help": {
+    "phrases": [
+      "help",
+      "what can you do",
+      "what can you help me with",
+      "what do you do",
+      "show me the menu",
+      "menu",
+      "main menu",
+      "options",
+      "what are my options",
+      "i need help",
+      "how does this work",
+      "what can i ask you",
+      "show menu"
+    ]
+  },
+  "affirm": {
+    "phrases": [
+      "yes",
+      "yeah",
+      "yep",
+      "yup",
+      "sure",
+      "correct",
+      "that's right",
+      "that is correct",
+      "confirm",
+      "ok",
+      "okay",
+      "go ahead",
+      "yes please",
+      "absolutely",
+      "sounds good",
+      "do it",
+      "please do",
+      "definitely",
+      "of course",
+      "y"
+    ]
+  },
+  "deny": {
+    "phrases": [
+      "no",
+      "nope",
+      "nah",
+      "not really",
+      "no thanks",
+      "no thank you",
+      "that's wrong",
+      "incorrect",
+      "don't",
+      "negative",
+      "n",
+      "not now"
+    ]
+  },
+  "cancel": {
+    "phrases": [
+      "cancel",
+      "stop",
+      "never mind",
+      "nevermind",
+      "forget it",
+      "abort",
+      "quit",
+      "exit",
+      "start over",
+      "cancel that",
+      "stop this"
+    ]
+  },
+  "human_agent": {
+    "phrases": [
+      "talk to a human",
+      "speak to a person",
+      "i want to talk to someone in hr",
+      "connect me to hr",
+      "can i speak to a real person",
+      "human please",
+      "agent",
+      "escalate this",
+      "raise a ticket",
+      "contact the hr team",
+      "i want to make a complaint",
+      "get me a human",
+      "let me talk to a human",
+      "i'd like to speak to someone from hr"
+    ]
+  },
+  "apply_leave": {
+    "phrases": [
+      "i want to apply for leave",
+      "apply for leave",
+      "request time off",
+      "book annual leave",
+      "i need a day off",
+      "i'd like to take some time off",
+      "can i take leave from 12 October to 16 October",
+      "book vacation from next monday",
+      "i need sick leave tomorrow",
+      "i'm sick and can't come in today",
+      "i want to take next friday off",
+      "submit a leave request",
+      "take 3 days off",
+      "i need some time off next week",
+      "request parental leave",
+      "book 2 days of annual leave",
+      "i'd like a week off",
+      "new leave request",
+      "apply for unpaid leave",
+      "i'm not feeling well and need to take today off",
+      "leave request"
+    ]
+  },
+  "leave_balance": {
+    "phrases": [
+      "what's my leave balance",
+      "how many leave days do i have",
+      "how much annual leave do i have left",
+      "how many sick days do i have left",
+      "check my leave balance",
+      "how many days off can i take",
+      "leave balance",
+      "remaining leave",
+      "what is my leave entitlement",
+      "how much vacation do i have left",
+      "pto balance",
+      "days of leave remaining",
+      "how much holiday leave have i got",
+      "how many days do i have left",
+      "remaining sick days"
+    ]
+  },
+  "leave_status": {
+    "phrases": [
+      "what's the status of my leave request",
+      "has my leave been approved",
+      "show my leave requests",
+      "my leave requests",
+      "list my pending leave",
+      "did my manager approve my time off",
+      "check my leave request status",
+      "is my vacation approved",
+      "upcoming leave",
+      "show my time off history"
+    ]
+  },
+  "payslip": {
+    "phrases": [
+      "show my payslip",
+      "payslip",
+      "view my payslip",
+      "show my latest pay slip",
+      "what was my net pay",
+      "how much did i get paid last month",
+      "payslip for August",
+      "show me my salary slip",
+      "how much tax did i pay",
+      "what are my deductions",
+      "what's my gross salary",
+      "show my pay stub",
+      "my salary details",
+      "how much went to my 401k",
+      "how much was deducted from my pay",
+      "what was my take home pay in September",
+      "show full payslip",
+      "salary",
+      "payslip from last month"
+    ]
+  },
+  "pay_date": {
+    "phrases": [
+      "when is payday",
+      "when do i get paid",
+      "when is the next pay date",
+      "when will my salary be paid",
+      "when is salary credited",
+      "what day is payday",
+      "next payday",
+      "when is pay day",
+      "when will i receive my salary",
+      "pay schedule"
+    ]
+  },
+  "benefits_info": {
+    "phrases": [
+      "what benefits do i get",
+      "what benefits are available",
+      "benefits",
+      "benefits overview",
+      "tell me about dental insurance",
+      "what health insurance plans are there",
+      "explain the 401k plan",
+      "how much does health insurance cost",
+      "what does the vision plan cover",
+      "list the benefit plans",
+      "what perks do we have",
+      "tell me about the gym membership",
+      "dental",
+      "health insurance",
+      "what are the plan options for life insurance",
+      "how much does it cost",
+      "what does it cover",
+      "what benefits does the company provide",
+      "how does 401k matching work",
+      "do you match retirement contributions",
+      "what is the company match on 401k",
+      "explain retirement matching"
+    ]
+  },
+  "benefits_enrolled": {
+    "phrases": [
+      "what am i enrolled in",
+      "what benefits am i enrolled in",
+      "my current benefits",
+      "am i enrolled in dental",
+      "which plans do i have",
+      "show my enrollments",
+      "do i have health insurance",
+      "am i signed up for the 401k",
+      "what coverage do i have",
+      "my benefits"
+    ]
+  },
+  "benefits_enroll": {
+    "phrases": [
+      "enroll me in dental",
+      "sign me up for health insurance",
+      "i want to join the 401k",
+      "add vision coverage",
+      "enroll in benefits",
+      "i'd like to sign up for the premium health plan",
+      "upgrade my health plan to premium",
+      "register for the gym membership",
+      "enroll me",
+      "i want to enroll in a benefit plan",
+      "change my benefit plan",
+      "sign me up"
+    ]
+  },
+  "onboarding": {
+    "phrases": [
+      "start onboarding",
+      "i'm a new employee",
+      "i just joined",
+      "i'm new here",
+      "what do i need to do as a new joiner",
+      "onboarding checklist",
+      "first day tasks",
+      "new hire onboarding",
+      "help me get started",
+      "continue onboarding",
+      "resume onboarding",
+      "what's next in my onboarding",
+      "onboarding",
+      "my onboarding tasks",
+      "new joiner checklist"
+    ]
+  },
+  "employee_profile": {
+    "phrases": [
+      "who is my manager",
+      "who do i report to",
+      "what's my job title",
+      "show my profile",
+      "what department am i in",
+      "when did i start",
+      "my employee details",
+      "who is Maria Lopez",
+      "find Tom Nguyen",
+      "what is Aisha Khan's email",
+      "contact details for Priya Sharma",
+      "who's my boss",
+      "my profile"
+    ]
+  },
+  "holidays": {
+    "phrases": [
+      "what are the public holidays",
+      "list upcoming holidays",
+      "when is the next public holiday",
+      "holiday calendar",
+      "is there a holiday this month",
+      "company holidays",
+      "bank holidays",
+      "when is the next day off for everyone",
+      "public holidays this year",
+      "public holidays",
+      "upcoming holidays",
+      "holidays"
+    ]
+  },
+  "policy": {
+    "phrases": [
+      "what's the remote work policy",
+      "can i work from home",
+      "dress code",
+      "what is the dress code",
+      "how do i claim expenses",
+      "expense reimbursement policy",
+      "overtime policy",
+      "what is the notice period",
+      "how many days can i wfh",
+      "company policies",
+      "tell me about the hybrid policy",
+      "how do i resign",
+      "hr policies",
+      "what is the sick leave policy",
+      "do i need a doctor's note",
+      "parental leave policy",
+      "home office equipment policy",
+      "equipment stipend",
+      "employee referral bonus policy",
+      "how does the referral program work",
+      "bereavement leave policy",
+      "compassionate leave",
+      "performance review policy",
+      "when are performance reviews"
+    ]
+  },
+  "cancel_leave": {
+    "phrases": [
+      "cancel my leave request",
+      "cancel leave",
+      "withdraw my leave request",
+      "cancel my vacation",
+      "withdraw vacation",
+      "cancel my time off request",
+      "cancel leave request LR-0001",
+      "cancel request LR-0002",
+      "withdraw my time off request",
+      "cancel pending leave",
+      "i want to cancel my leave",
+      "can i cancel my leave request",
+      "retract my leave request"
+    ]
+  },
+  "ticket_status": {
+    "phrases": [
+      "check my ticket status",
+      "show my tickets",
+      "status of my ticket",
+      "what is the status of my hr ticket",
+      "view my support tickets",
+      "my open tickets",
+      "hr ticket status",
+      "check support request status",
+      "list my tickets",
+      "show my hr support requests",
+      "have hr replied to my ticket"
+    ]
+  },
+  "team_directory": {
+    "phrases": [
+      "who is on my team",
+      "who are my teammates",
+      "show my team",
+      "team directory",
+      "who works with me",
+      "who reports to my manager",
+      "colleagues in engineering",
+      "who is in my department",
+      "list team members",
+      "show department colleagues",
+      "who are my coworkers"
+    ]
+  },
+  "employment_letter": {
+    "phrases": [
+      "i need an employment verification letter",
+      "proof of employment",
+      "letter of employment for visa",
+      "employment verification certificate",
+      "job verification letter",
+      "letter for bank loan",
+      "work verification document",
+      "salary verification letter",
+      "give me an employment letter",
+      "i need proof of employment"
+    ]
+  },
+  "identify": {
+    "phrases": [
+      "my employee id is E1001",
+      "i am E1002",
+      "employee id E1003",
+      "my email is priya.sharma@acme.com",
+      "log in",
+      "login",
+      "sign in",
+      "log me in",
+      "it's E1004",
+      "E1001",
+      "here's my id"
+    ]
+  },
+  "logout": {
+    "phrases": [
+      "log out",
+      "logout",
+      "sign out",
+      "switch user",
+      "log me out",
+      "i'm not this person"
+    ]
+  }
+}
